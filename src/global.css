@@ -1,0 +1,93 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: #0f1011;
+}
+
+body {
+  font-family: 'Inter', 'HelveticaNowDisplay', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --color-obsidian: #0f1011;
+  --color-carbon: #090a0b;
+  --color-graphite: #2e2e2e;
+  --color-slate: #3f4041;
+  --color-mist: #6a6b6b;
+  --color-frost: #9f9fa0;
+  --color-pearl: #cacaca;
+  --color-bone: #f5f5f7;
+  --color-white: #ffffff;
+  --color-amethyst: #847dff;
+  --color-orchid: #dd90d8;
+  --color-cyan-spark: #00b3dd;
+  --gradient-dusk: linear-gradient(180deg, #0f1011 0%, #131d27 18%, #1a4788 37%, #408ac1 69%, #408ac1 100%);
+  --shadow-lg: rgba(0, 0, 0, 0.2) 0px 18px 20px 0px;
+  --shadow-xl: rgba(0, 0, 0, 0.4) 0px 24px 40px 0px;
+  --radius-card: 30px;
+  --radius-btn: 9999px;
+  --radius-nav: 8px;
+  --radius-input: 30px;
+}
+
+/* Font faces */
+@font-face {
+  font-family: "HelveticaNowDisplay";
+  src: url("/fonts/helvetica-now/HelveticaNowDisplay-Thin.ttf") format("truetype");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "HelveticaNowDisplay";
+  src: url("/fonts/helvetica-now/HelveticaNowDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "HelveticaNowDisplay";
+  src: url("/fonts/helvetica-now/HelveticaNowDisplay-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+/* Input placeholder */
+.url-input::placeholder {
+  color: var(--color-mist);
+}
+.url-input {
+  color: var(--color-white);
+  caret-color: var(--color-white);
+}
+
+/* Pill button hover */
+.pill-btn {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.pill-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+.pill-btn:active {
+  transform: translateY(0);
+}
+
+/* Playlist section entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.playlist-enter {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ghost button hover */
+.ghost-btn {
+  transition: color 0.15s ease;
+}
+.ghost-btn:hover {
+  color: var(--color-white) !important;
+}

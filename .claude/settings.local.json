@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(cd \"C:/Users/sudha/OneDrive/Desktop/AI-Projects/YoutoSpot-main\" && npm run build 2>&1)",
+      "Bash(cd \"C:/Users/sudha/OneDrive/Desktop/AI-Projects/YoutoSpot-main\" && npm install 2>&1)",
+      "Bash(cd \"C:/Users/sudha/OneDrive/Desktop/AI-Projects/YoutoSpot-main\" && npx vite build 2>&1)",
+      "WebFetch(domain:useorigin.com)"
+    ]
+  }
+}
