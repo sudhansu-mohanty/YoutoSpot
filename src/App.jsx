@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
-import { beginYouTubeLogin, finishYouTubeLogin } from "./youtubeAuth"
+import { beginYouTubeLogin, finishYouTubeLogin, refreshYouTubeToken } from "./youtubeAuth"
 import {
   extractPlaylistId,
   fetchPublicPlaylistInfo,
@@ -56,8 +56,12 @@ export default function App() {
       const params = new URLSearchParams(window.location.search)
       const state = params.get("state")
       if (state === "youtube") {
-        await finishYouTubeLogin()
-        setYtConnected(true)
+        const token = await finishYouTubeLogin()
+        if (token) {
+          setYtConnected(true)
+        } else {
+          setError("YouTube login failed. Please try again.")
+        }
       }
     }
     handleAuth()
@@ -111,9 +115,20 @@ export default function App() {
   }
 
   async function convertPlaylist() {
-    const youtubeToken = localStorage.getItem("youtube_token")
-    if (!youtubeToken) return alert("Log in to YouTube first.")
     if (!playlistId) return
+    let youtubeToken = localStorage.getItem("youtube_token")
+    if (!youtubeToken) return alert("Log in to YouTube first.")
+    // Refresh the access token before converting
+    const refreshed = await refreshYouTubeToken()
+    if (refreshed) {
+      youtubeToken = refreshed
+    } else {
+      // Refresh failed — token is expired and can't be renewed, force re-login
+      localStorage.removeItem("youtube_token")
+      localStorage.removeItem("youtube_refresh_token")
+      setYtConnected(false)
+      return alert("Your YouTube session expired. Please log in again.")
+    }
 
     try {
       let playlistTracks = tracks

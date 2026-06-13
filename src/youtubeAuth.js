@@ -19,6 +19,7 @@ export async function beginYouTubeLogin() {
     redirect_uri: googleRedirectUri,
     response_type: "code",
     access_type: "offline",
+    prompt: "consent",
     include_granted_scopes: "true",
     code_challenge: challenge,
     code_challenge_method: "S256",
@@ -62,4 +63,29 @@ const body = new URLSearchParams({
 
   window.history.replaceState({}, document.title, "/");
   return data.access_token;
+}
+
+export async function refreshYouTubeToken() {
+  const refreshToken = localStorage.getItem("youtube_refresh_token");
+  if (!refreshToken) return null;
+
+  const body = new URLSearchParams({
+    client_id: googleClientId,
+    client_secret: googleClientSecret,
+    grant_type: "refresh_token",
+    refresh_token: refreshToken,
+  });
+
+  const res = await fetch(GOOGLE_TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+
+  const data = await res.json();
+  if (data.access_token) {
+    localStorage.setItem("youtube_token", data.access_token);
+    return data.access_token;
+  }
+  return null;
 }
